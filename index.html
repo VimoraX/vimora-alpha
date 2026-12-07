@@ -5,34 +5,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090b10">
-<title>VIMORA ALPHA | Global Stock Research</title>
+
+<title>VIMORA ALPHA | Global Financial Research</title>
 
 <style>
 :root {
   --bg:#090b10;
-  --panel:#11151d;
-  --border:#252b36;
-  --text:#f4f5f7;
-  --muted:#8992a2;
+  --panel:#111722;
+  --border:#252e3c;
+  --text:#f4f6fa;
+  --muted:#929dad;
   --gold:#d6ae58;
   --green:#35c98b;
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
 body {
   background:var(--bg);
   color:var(--text);
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
 }
 
 header {
-  height:76px;
-  border-bottom:1px solid var(--border);
+  height:75px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   padding:0 5%;
+  border-bottom:1px solid var(--border);
+  background:#0c1017;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
 
 .logo {
@@ -45,13 +54,13 @@ header {
 
 nav {
   display:flex;
-  gap:28px;
+  gap:23px;
 }
 
 nav a {
   color:var(--muted);
   text-decoration:none;
-  font-size:14px;
+  font-size:13px;
 }
 
 nav a:hover {color:var(--gold)}
@@ -59,35 +68,40 @@ nav a:hover {color:var(--gold)}
 .container {
   max-width:1250px;
   margin:auto;
-  padding:45px 24px;
+  padding:40px 24px;
+}
+
+.hero {
+  padding:40px 0 30px;
 }
 
 .eyebrow {
   color:var(--gold);
-  letter-spacing:3px;
   font-size:11px;
   font-weight:bold;
+  letter-spacing:3px;
 }
 
 h1 {
-  font-size:clamp(34px,5vw,55px);
-  margin:18px 0;
-  line-height:1.12;
+  font-size:clamp(36px,5vw,58px);
+  line-height:1.15;
+  margin:20px 0;
 }
 
 h1 span {color:var(--gold)}
 
 .subtitle {
   color:var(--muted);
-  line-height:1.7;
-  max-width:600px;
+  max-width:650px;
+  line-height:1.8;
+  font-size:15px;
 }
 
 .search {
   display:flex;
-  max-width:650px;
-  margin-top:30px;
   gap:10px;
+  max-width:680px;
+  margin-top:30px;
 }
 
 .search input {
@@ -96,23 +110,26 @@ h1 span {color:var(--gold)}
   background:var(--panel);
   border:1px solid var(--border);
   padding:16px;
-  border-radius:8px;
   color:white;
+  border-radius:8px;
   outline:none;
+}
+
+button {
+  cursor:pointer;
 }
 
 .search button {
   background:var(--gold);
   border:0;
-  padding:0 23px;
+  padding:0 24px;
   border-radius:8px;
   font-weight:bold;
-  cursor:pointer;
 }
 
 .section-title {
-  font-size:20px;
-  margin:45px 0 18px;
+  font-size:21px;
+  margin:42px 0 20px;
 }
 
 .grid {
@@ -124,70 +141,144 @@ h1 span {color:var(--gold)}
 .card {
   background:var(--panel);
   border:1px solid var(--border);
+  padding:25px;
   border-radius:12px;
-  padding:23px;
+  transition:.2s;
+}
+
+.card:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.card-icon {
+  font-size:28px;
+  margin-bottom:18px;
 }
 
 .card h3 {
-  font-size:16px;
+  font-size:18px;
   margin-bottom:12px;
 }
 
 .card p {
   color:var(--muted);
   font-size:13px;
-  line-height:1.7;
+  line-height:1.8;
 }
 
-.market-tag {
+.tag {
   display:inline-block;
-  border:1px solid var(--border);
   color:var(--gold);
+  border:1px solid #66552f;
   padding:6px 11px;
   border-radius:20px;
-  font-size:11px;
+  font-size:10px;
   margin-bottom:15px;
+  letter-spacing:1px;
 }
 
-.status {
-  color:var(--green);
+.market-list {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.market-item {
+  padding:17px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:9px;
+}
+
+.market-item h3 {
+  font-size:14px;
+  margin-bottom:7px;
+}
+
+.market-item p {
+  color:var(--muted);
   font-size:12px;
-  margin-top:15px;
+}
+
+.feature-list {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.feature {
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#0e131c;
+}
+
+.feature h3 {
+  font-size:15px;
+  margin-bottom:10px;
+}
+
+.feature p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
 }
 
 .notice {
+  background:#101620;
   border:1px solid var(--border);
-  background:#0d1118;
   border-radius:10px;
-  padding:20px;
+  padding:22px;
   color:var(--muted);
+  line-height:1.8;
   font-size:13px;
-  line-height:1.7;
 }
 
 footer {
+  text-align:center;
   border-top:1px solid var(--border);
-  padding:25px 5%;
+  padding:30px 15px;
   color:var(--muted);
   font-size:12px;
-  text-align:center;
+  line-height:2;
   margin-top:60px;
 }
 
-@media(max-width:700px) {
-  header {padding:0 18px}
-  nav {gap:12px}
-  nav a {font-size:11px}
-  .logo {font-size:18px}
-  .container {padding:35px 18px}
-  .grid {grid-template-columns:1fr}
-  .search button {padding:0 15px}
+#searchMessage {
+  color:var(--gold);
+  font-size:13px;
+  margin-top:12px;
 }
 
-@media(max-width:390px) {
-  nav {gap:8px}
-  nav a {font-size:10px}
+@media(max-width:750px) {
+  header {
+    height:auto;
+    min-height:70px;
+    padding:17px;
+    flex-wrap:wrap;
+    gap:15px;
+  }
+
+  nav {
+    width:100%;
+    justify-content:space-between;
+    gap:8px;
+  }
+
+  nav a {font-size:11px}
+
+  .grid,.feature-list {
+    grid-template-columns:1fr;
+  }
+
+  .container {padding:25px 17px}
+
+  .market-list {grid-template-columns:1fr}
+
+  h1 {font-size:38px}
 }
+
 </style>
 </head>
 
@@ -195,114 +286,321 @@ footer {
 
 <header>
   <div class="logo">VIMORA <span>ALPHA</span></div>
+
   <nav>
     <a href="#home">Home</a>
-    <a href="#markets">Markets</a>
+    <a href="#stocks">Stocks</a>
+    <a href="#forex">Forex</a>
+    <a href="#crypto">Crypto</a>
     <a href="#research">Research</a>
   </nav>
 </header>
 
 <main class="container" id="home">
 
-  <div class="eyebrow">GLOBAL FINANCIAL INTELLIGENCE</div>
+<section class="hero">
+
+  <div class="eyebrow">
+    GLOBAL FINANCIAL RESEARCH TERMINAL
+  </div>
 
   <h1>
-    Understand Markets.<br>
-    <span>Research Smarter.</span>
+    One Platform.<br>
+    <span>Every Major Market.</span>
   </h1>
 
   <p class="subtitle">
-    Discover companies, explore financial performance
-    and make better-informed investment decisions.
-    Your global stock research workspace starts here.
+    Explore global stocks, foreign exchange and
+    cryptocurrencies. Research companies, understand
+    financial markets and discover investment opportunities
+    through one unified research platform.
   </p>
 
   <div class="search">
-    <input id="stockSearch"
+    <input
+      id="globalSearch"
       type="text"
-      placeholder="Search company name or stock symbol...">
-    <button onclick="searchStock()">Search</button>
+      placeholder="Search stocks, forex pairs or cryptocurrencies..."
+    >
+
+    <button onclick="searchMarket()">Search</button>
   </div>
 
-  <h2 class="section-title" id="markets">Explore Markets</h2>
+  <div id="searchMessage"></div>
+
+</section>
+
+<section id="stocks">
+
+  <h2 class="section-title">01. Global Stock Markets</h2>
 
   <div class="grid">
 
     <div class="card">
-      <span class="market-tag">INDIA</span>
-      <h3>NSE</h3>
-      <p>Explore companies listed on the National Stock Exchange of India.</p>
-      <div class="status">Research workspace planned</div>
+      <div class="card-icon">🇮🇳</div>
+      <span class="tag">INDIA</span>
+      <h3>NSE & BSE</h3>
+      <p>
+        Explore Indian listed companies, financial statements,
+        company fundamentals, historical prices and corporate information.
+      </p>
     </div>
 
     <div class="card">
-      <span class="market-tag">INDIA</span>
-      <h3>BSE</h3>
-      <p>Discover companies listed on the Bombay Stock Exchange.</p>
-      <div class="status">Research workspace planned</div>
-    </div>
-
-    <div class="card">
-      <span class="market-tag">UNITED STATES</span>
+      <div class="card-icon">🇺🇸</div>
+      <span class="tag">UNITED STATES</span>
       <h3>NYSE & NASDAQ</h3>
-      <p>Explore American companies and their financial performance.</p>
-      <div class="status">Research workspace planned</div>
+      <p>
+        Research American companies, earnings, revenue,
+        profitability, valuation and financial performance.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <span class="tag">INTERNATIONAL</span>
+      <h3>Global Exchanges</h3>
+      <p>
+        Explore companies across the UK, Japan, Canada,
+        Germany, Australia and other international markets.
+      </p>
     </div>
 
   </div>
 
-  <h2 class="section-title" id="research">Research Centre</h2>
+</section>
+
+<section id="forex">
+
+  <h2 class="section-title">02. Foreign Exchange Market</h2>
 
   <div class="grid">
 
     <div class="card">
-      <h3>Company Analysis</h3>
-      <p>Study company fundamentals, business models and financial results.</p>
+      <div class="card-icon">💱</div>
+      <h3>Major Currency Pairs</h3>
+      <p>
+        USD/EUR, GBP/USD, USD/JPY, USD/CHF,
+        AUD/USD and other major currency pairs.
+      </p>
     </div>
 
     <div class="card">
-      <h3>Financial Statements</h3>
-      <p>Explore revenue, profits, assets, liabilities and cash flows.</p>
+      <div class="card-icon">🌐</div>
+      <h3>Minor Currency Pairs</h3>
+      <p>
+        Research cross-currency pairs, exchange rates
+        and international currency movements.
+      </p>
     </div>
 
     <div class="card">
-      <h3>AI Research Assistant</h3>
-      <p>Our planned AI-powered assistant will help explain financial information.</p>
+      <div class="card-icon">📊</div>
+      <h3>Forex Analysis</h3>
+      <p>
+        Historical exchange rates, technical indicators,
+        currency trends and market analysis.
+      </p>
     </div>
 
   </div>
 
-  <h2 class="section-title">Platform Development</h2>
+</section>
 
-  <div class="notice">
-    Welcome to VIMORA ALPHA. This is our initial platform
-    interface. Market prices, company databases and research
-    tools will be integrated in upcoming development stages.
+<section id="crypto">
 
-    No live market data or investment recommendations are
-    currently provided.
+  <h2 class="section-title">03. Cryptocurrency Market</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">₿</div>
+      <h3>Bitcoin</h3>
+      <p>
+        Research Bitcoin prices, market capitalisation,
+        historical performance and trading volume.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">◆</div>
+      <h3>Altcoins & Ethereum</h3>
+      <p>
+        Explore Ethereum and other cryptocurrencies,
+        their market data and project information.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h3>Crypto Analytics</h3>
+      <p>
+        Study cryptocurrency trends, market movements,
+        trading volume and historical performance.
+      </p>
+    </div>
+
   </div>
+
+</section>
+
+<section>
+
+  <h2 class="section-title">04. International Markets</h2>
+
+  <div class="market-list">
+
+    <div class="market-item">
+      <h3>🇬🇧 United Kingdom</h3>
+      <p>London Stock Exchange</p>
+    </div>
+
+    <div class="market-item">
+      <h3>🇯🇵 Japan</h3>
+      <p>Tokyo Stock Exchange</p>
+    </div>
+
+    <div class="market-item">
+      <h3>🇩🇪 Germany</h3>
+      <p>Frankfurt / Xetra</p>
+    </div>
+
+    <div class="market-item">
+      <h3>🇨🇦 Canada</h3>
+      <p>Toronto Stock Exchange</p>
+    </div>
+
+    <div class="market-item">
+      <h3>🇦🇺 Australia</h3>
+      <p>Australian Securities Exchange</p>
+    </div>
+
+    <div class="market-item">
+      <h3>🌍 More Markets</h3>
+      <p>Additional global exchanges as coverage expands</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section id="research">
+
+  <h2 class="section-title">05. Research Centre</h2>
+
+  <div class="feature-list">
+
+    <div class="feature">
+      <h3>📊 Fundamental Analysis</h3>
+      <p>
+        Company revenue, earnings, debt, assets,
+        liabilities, EPS, P/E and ROE.
+      </p>
+    </div>
+
+    <div class="feature">
+      <h3>📈 Technical Analysis</h3>
+      <p>
+        Historical charts, moving averages,
+        RSI, MACD and other indicators.
+      </p>
+    </div>
+
+    <div class="feature">
+      <h3>🤖 AI Research Assistant</h3>
+      <p>
+        Understand financial information,
+        compare companies and explain market concepts.
+      </p>
+    </div>
+
+    <div class="feature">
+      <h3>📰 Financial News</h3>
+      <p>
+        Company announcements, earnings updates
+        and global financial news.
+      </p>
+    </div>
+
+    <div class="feature">
+      <h3>⭐ Personal Watchlist</h3>
+      <p>
+        Save and monitor stocks, currencies
+        and cryptocurrencies.
+      </p>
+    </div>
+
+    <div class="feature">
+      <h3>📑 Financial Reports</h3>
+      <p>
+        Access company filings, annual reports
+        and financial performance information.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<h2 class="section-title">Our Mission</h2>
+
+<div class="notice">
+  VIMORA ALPHA aims to make global financial research
+  accessible through one platform.
+
+  Our goal is to bring stocks, forex, cryptocurrencies,
+  company financials and research tools together.
+
+  Market data and research features will be integrated
+  progressively as reliable data sources become available.
+
+  <br><br>
+
+  VIMORA ALPHA is a financial research and information
+  platform, not a brokerage or investment advisory service.
+</div>
 
 </main>
 
 <footer>
-  © 2026 VIMORA X · VIMORA ALPHA
-  <br><br>
-  Independent stock research platform.
+  © 2026 VIMORA X | VIMORA ALPHA
+  <br>
+  Global Financial Research Platform
+  <br>
   For informational and educational purposes.
 </footer>
 
 <script>
-function searchStock() {
-  const query = document.getElementById("stockSearch").value.trim();
+
+function searchMarket() {
+
+  const query = document
+    .getElementById("globalSearch")
+    .value.trim();
+
+  const message = document.getElementById("searchMessage");
 
   if (!query) {
-    alert("Please enter a company name or stock symbol.");
+    message.textContent =
+      "Please enter a company, stock symbol, currency pair or cryptocurrency.";
     return;
   }
 
-  alert("Stock search will be connected in our next development stage.");
+  message.textContent =
+    "Global search engine integration is coming in the next development stage.";
+
 }
+
+document
+  .getElementById("globalSearch")
+  .addEventListener("keypress", function(event) {
+
+    if (event.key === "Enter") {
+      searchMarket();
+    }
+
+  });
+
 </script>
 
 </body>
