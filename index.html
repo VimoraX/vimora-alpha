@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b10">
+<title>VIMORA ALPHA | Global Stock Research</title>
+
+<style>
+:root {
+  --bg:#090b10;
+  --panel:#11151d;
+  --border:#252b36;
+  --text:#f4f5f7;
+  --muted:#8992a2;
+  --gold:#d6ae58;
+  --green:#35c98b;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+}
+
+header {
+  height:76px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+}
+
+.logo {
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+.logo span {color:var(--gold)}
+
+nav {
+  display:flex;
+  gap:28px;
+}
+
+nav a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:14px;
+}
+
+nav a:hover {color:var(--gold)}
+
+.container {
+  max-width:1250px;
+  margin:auto;
+  padding:45px 24px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+h1 {
+  font-size:clamp(34px,5vw,55px);
+  margin:18px 0;
+  line-height:1.12;
+}
+
+h1 span {color:var(--gold)}
+
+.subtitle {
+  color:var(--muted);
+  line-height:1.7;
+  max-width:600px;
+}
+
+.search {
+  display:flex;
+  max-width:650px;
+  margin-top:30px;
+  gap:10px;
+}
+
+.search input {
+  flex:1;
+  min-width:0;
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:8px;
+  color:white;
+  outline:none;
+}
+
+.search button {
+  background:var(--gold);
+  border:0;
+  padding:0 23px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.section-title {
+  font-size:20px;
+  margin:45px 0 18px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:23px;
+}
+
+.card h3 {
+  font-size:16px;
+  margin-bottom:12px;
+}
+
+.card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.market-tag {
+  display:inline-block;
+  border:1px solid var(--border);
+  color:var(--gold);
+  padding:6px 11px;
+  border-radius:20px;
+  font-size:11px;
+  margin-bottom:15px;
+}
+
+.status {
+  color:var(--green);
+  font-size:12px;
+  margin-top:15px;
+}
+
+.notice {
+  border:1px solid var(--border);
+  background:#0d1118;
+  border-radius:10px;
+  padding:20px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+footer {
+  border-top:1px solid var(--border);
+  padding:25px 5%;
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  margin-top:60px;
+}
+
+@media(max-width:700px) {
+  header {padding:0 18px}
+  nav {gap:12px}
+  nav a {font-size:11px}
+  .logo {font-size:18px}
+  .container {padding:35px 18px}
+  .grid {grid-template-columns:1fr}
+  .search button {padding:0 15px}
+}
+
+@media(max-width:390px) {
+  nav {gap:8px}
+  nav a {font-size:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VIMORA <span>ALPHA</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#markets">Markets</a>
+    <a href="#research">Research</a>
+  </nav>
+</header>
+
+<main class="container" id="home">
+
+  <div class="eyebrow">GLOBAL FINANCIAL INTELLIGENCE</div>
+
+  <h1>
+    Understand Markets.<br>
+    <span>Research Smarter.</span>
+  </h1>
+
+  <p class="subtitle">
+    Discover companies, explore financial performance
+    and make better-informed investment decisions.
+    Your global stock research workspace starts here.
+  </p>
+
+  <div class="search">
+    <input id="stockSearch"
+      type="text"
+      placeholder="Search company name or stock symbol...">
+    <button onclick="searchStock()">Search</button>
+  </div>
+
+  <h2 class="section-title" id="markets">Explore Markets</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <span class="market-tag">INDIA</span>
+      <h3>NSE</h3>
+      <p>Explore companies listed on the National Stock Exchange of India.</p>
+      <div class="status">Research workspace planned</div>
+    </div>
+
+    <div class="card">
+      <span class="market-tag">INDIA</span>
+      <h3>BSE</h3>
+      <p>Discover companies listed on the Bombay Stock Exchange.</p>
+      <div class="status">Research workspace planned</div>
+    </div>
+
+    <div class="card">
+      <span class="market-tag">UNITED STATES</span>
+      <h3>NYSE & NASDAQ</h3>
+      <p>Explore American companies and their financial performance.</p>
+      <div class="status">Research workspace planned</div>
+    </div>
+
+  </div>
+
+  <h2 class="section-title" id="research">Research Centre</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Company Analysis</h3>
+      <p>Study company fundamentals, business models and financial results.</p>
+    </div>
+
+    <div class="card">
+      <h3>Financial Statements</h3>
+      <p>Explore revenue, profits, assets, liabilities and cash flows.</p>
+    </div>
+
+    <div class="card">
+      <h3>AI Research Assistant</h3>
+      <p>Our planned AI-powered assistant will help explain financial information.</p>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">Platform Development</h2>
+
+  <div class="notice">
+    Welcome to VIMORA ALPHA. This is our initial platform
+    interface. Market prices, company databases and research
+    tools will be integrated in upcoming development stages.
+
+    No live market data or investment recommendations are
+    currently provided.
+  </div>
+
+</main>
+
+<footer>
+  © 2026 VIMORA X · VIMORA ALPHA
+  <br><br>
+  Independent stock research platform.
+  For informational and educational purposes.
+</footer>
+
+<script>
+function searchStock() {
+  const query = document.getElementById("stockSearch").value.trim();
+
+  if (!query) {
+    alert("Please enter a company name or stock symbol.");
+    return;
+  }
+
+  alert("Stock search will be connected in our next development stage.");
+}
+</script>
+
+</body>
+</html>
