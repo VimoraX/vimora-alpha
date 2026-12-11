@@ -231,6 +231,59 @@ body {
   margin-bottom: 20px;
 }
 
+.company-search {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 10px;
+  max-width: 750px;
+}
+
+.company-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.company-search input:focus {
+  border-color: var(--gold);
+}
+
+.company-search button {
+  padding: 14px 22px;
+  background: var(--gold);
+  color: #090b10;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.company-search button:hover {
+  opacity: 0.9;
+}
+
+.search-message {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 600px) {
+  .company-search {
+    flex-direction: column;
+  }
+
+  .company-search button {
+    width: 100%;
+  }
+}
+
 /* CARDS */
 
 .grid {
@@ -496,261 +549,555 @@ footer {
 
     <!-- COMPANIES -->
 
-    <section id="companies">
+   
+<section id="companies">
 
-      <h2 class="section-title">01. Company Research</h2>
+  <h2 class="section-title">01. Company Research</h2>
 
-      <p class="section-description">
-        Explore businesses and understand their financial health.
-      </p>
+  <p class="section-description">
+    Discover companies, explore their business models and analyse their financial health.
+  </p>
 
-      <div class="grid">
+  <div class="company-search">
+    <input
+      type="text"
+      id="companySearch"
+      placeholder="Search company name or ticker (e.g. Reliance, TCS, Apple, Microsoft)"
+      aria-label="Search companies"
+    >
+    <button type="button" onclick="searchCompanies()">Search</button>
+  </div>
 
-        <div class="card">
-          <div class="card-icon">🇮🇳</div>
-          <span class="tag">INDIA</span>
-          <h3>NSE & BSE Companies</h3>
-          <p>
-            Research Indian listed companies, business profiles,
-            financial statements, annual reports and performance.
-          </p>
-        </div>
+  <p id="companySearchMessage" class="search-message" aria-live="polite">
+    Search functionality will be connected to company data in the next development phase.
+  </p>
 
-        <div class="card">
-          <div class="card-icon">🇺🇸</div>
-          <span class="tag">UNITED STATES</span>
-          <h3>NYSE & NASDAQ Companies</h3>
-          <p>
-            Explore American companies, financial results,
-            revenue, profitability, assets and liabilities.
-          </p>
-        </div>
+  <div class="grid">
 
-        <div class="card">
-          <div class="card-icon">🌍</div>
-          <span class="tag">GLOBAL</span>
-          <h3>International Companies</h3>
-          <p>
-            Discover businesses across international exchanges
-            and expand your global company research.
-          </p>
-        </div>
+    
+<div class="card">
+  <div class="card-icon">🇮🇳</div>
+  <span class="tag">INDIA</span>
+  <h3>NSE & BSE Companies</h3>
+  <p>
+    Explore Indian listed companies, their business models,
+    products, management, industries and competitors.
+  </p>
+  <p>
+    <strong>Research areas:</strong> Revenue, net profit,
+    assets, liabilities, shareholders' equity, debt and cash flow.
+  </p>
+  <p>
+    <strong>Data sources:</strong> NSE, BSE disclosures and company annual reports.
+  </p>
+</div>
 
-      </div>
+   
+<div class="card">
+  <div class="card-icon">🇺🇸</div>
+  <span class="tag">UNITED STATES</span>
+  <h3>NYSE & NASDAQ Companies</h3>
+  <p>
+    Explore American listed companies, business models,
+    company leadership, products, competitors and SEC filings.
+  </p>
+  <p>
+    <strong>Research areas:</strong> Revenue, net profit,
+    assets, liabilities, shareholders' equity, debt and cash flow.
+  </p>
+  <p>
+    <strong>Data sources:</strong> SEC filings and company annual reports.
+  </p>
+</div>
 
-    </section>
+
+   
+<div class="card">
+  <div class="card-icon">🌍</div>
+  <span class="tag">GLOBAL</span>
+  <h3>International Companies</h3>
+  <p>
+    Explore international businesses, their industries,
+    products, business models, management and competitors.
+  </p>
+  <p>
+    <strong>Research areas:</strong> Financial performance,
+    revenue, profitability, assets, liabilities and cash flow.
+  </p>
+  <p>
+    <strong>Coverage:</strong> International exchanges and
+    publicly available company reports.
+  </p>
+</div>
+
+<div class="card" style="margin-top: 24px;">
+  <span class="tag">COMPANY ANALYSIS</span>
+  <h3>What Can You Research?</h3>
+  <p>
+    <strong>Business Overview:</strong> Company background,
+    products, services, industry and competitors.
+  </p>
+  <p>
+    <strong>Financial Statements:</strong> Income statement,
+    balance sheet and cash flow statement.
+  </p>
+  <p>
+    <strong>Financial Performance:</strong> Revenue growth,
+    profitability, operating expenses and debt.
+  </p>
+  <p>
+    <strong>Company Developments:</strong> Annual reports,
+    corporate announcements and relevant news.
+  </p>
+  <p>
+    <strong>Comparisons:</strong> Compare companies using
+    financial and business performance indicators.
+  </p>
+</div>
+
+    
+</section>
+
 
     <!-- COMMODITIES -->
 
-    <section id="commodities">
+    
+<section id="commodities">
 
-      <h2 class="section-title">02. Commodity Research</h2>
+  <h2 class="section-title">02. Commodity Research</h2>
 
-      <p class="section-description">
-        Understand global resources, supply, demand and historical performance.
+  <p class="section-description">
+    Explore global commodities, historical price trends, production,
+    consumption, supply, demand and market developments.
+  </p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">🥇</div>
+      <span class="tag">PRECIOUS METAL</span>
+      <h3>Gold</h3>
+      <p>
+        Research global gold production, central bank reserves,
+        jewellery demand, investment demand and historical prices.
       </p>
+      <p><strong>Key factors:</strong> Central bank activity, inflation,
+      interest rates and mining supply.</p>
+    </div>
 
-      <div class="grid">
+    <div class="card">
+      <div class="card-icon">🥈</div>
+      <span class="tag">PRECIOUS METAL</span>
+      <h3>Silver</h3>
+      <p>
+        Explore silver production, mining, investment demand
+        and industrial applications.
+      </p>
+      <p><strong>Key factors:</strong> Solar energy, electronics,
+      industrial demand and mine production.</p>
+    </div>
 
-        <div class="card">
-          <div class="card-icon">🥇</div>
-          <span class="tag">PRECIOUS METAL</span>
-          <h3>Gold</h3>
-          <p>
-            Explore gold production, central bank reserves,
-            global demand, supply and historical prices.
-          </p>
-        </div>
+    <div class="card">
+      <div class="card-icon">🛢️</div>
+      <span class="tag">ENERGY</span>
+      <h3>Crude Oil</h3>
+      <p>
+        Understand global oil production, consumption,
+        inventories, imports and exports.
+      </p>
+      <p><strong>Key factors:</strong> OPEC+ decisions, geopolitics,
+      transportation demand and supply disruptions.</p>
+    </div>
 
-        <div class="card">
-          <div class="card-icon">🥈</div>
-          <span class="tag">PRECIOUS METAL</span>
-          <h3>Silver</h3>
-          <p>
-            Research silver mining, industrial demand,
-            solar applications and global supply.
-          </p>
-        </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <span class="tag">ENERGY</span>
+      <h3>Natural Gas</h3>
+      <p>
+        Research natural gas production, storage,
+        consumption, exports and international trade.
+      </p>
+      <p><strong>Key factors:</strong> Weather, LNG demand,
+      storage levels and energy consumption.</p>
+    </div>
 
-        <div class="card">
-          <div class="card-icon">🛢️</div>
-          <span class="tag">ENERGY</span>
-          <h3>Crude Oil</h3>
-          <p>
-            Understand global oil production, consumption,
-            inventories and energy developments.
-          </p>
-        </div>
+    <div class="card">
+      <div class="card-icon">🔶</div>
+      <span class="tag">INDUSTRIAL METALS</span>
+      <h3>Industrial Metals</h3>
+      <p>
+        Explore copper, aluminium, zinc, nickel and lead,
+        including mining and industrial consumption.
+      </p>
+      <p><strong>Key factors:</strong> Manufacturing, construction,
+      infrastructure and electric vehicle demand.</p>
+    </div>
 
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <span class="tag">ENERGY</span>
-          <h3>Natural Gas</h3>
-          <p>
-            Explore natural gas production, storage,
-            demand and international energy markets.
-          </p>
-        </div>
+    <div class="card">
+      <div class="card-icon">💎</div>
+      <span class="tag">PRECIOUS METALS</span>
+      <h3>Platinum & Palladium</h3>
+      <p>
+        Study production, automotive demand, industrial uses
+        and global supply chains.
+      </p>
+      <p><strong>Key factors:</strong> Automotive catalysts,
+      mining supply and industrial applications.</p>
+    </div>
 
-        <div class="card">
-          <div class="card-icon">🔶</div>
-          <span class="tag">INDUSTRIAL METAL</span>
-          <h3>Copper & Aluminium</h3>
-          <p>
-            Study industrial demand, mining, manufacturing,
-            production and consumption.
-          </p>
-        </div>
+    <div class="card">
+      <div class="card-icon">🌾</div>
+      <span class="tag">AGRICULTURE</span>
+      <h3>Grains & Cereals</h3>
+      <p>
+        Research wheat, rice and corn production,
+        consumption, exports and global food supply.
+      </p>
+      <p><strong>Key factors:</strong> Weather, crop yields,
+      inventories and international trade.</p>
+    </div>
 
-        <div class="card">
-          <div class="card-icon">🌾</div>
-          <span class="tag">AGRICULTURE</span>
-          <h3>Agricultural Commodities</h3>
-          <p>
-            Research wheat, rice, corn, cotton, sugar,
-            coffee and global agricultural production.
-          </p>
-        </div>
+    <div class="card">
+      <div class="card-icon">☕</div>
+      <span class="tag">AGRICULTURE</span>
+      <h3>Soft Commodities</h3>
+      <p>
+        Explore cotton, sugar, coffee and soybeans,
+        including production and global demand.
+      </p>
+      <p><strong>Key factors:</strong> Climate, harvests,
+      consumer demand and export restrictions.</p>
+    </div>
 
-      </div>
+  </div>
 
-    </section>
+  <div class="card" style="margin-top: 24px;">
+    <span class="tag">COMMODITY ANALYSIS</span>
+    <h3>What Can You Research?</h3>
+    <p>
+      <strong>Historical Prices:</strong> Explore available historical
+      price trends and long-term performance.
+    </p>
+    <p>
+      <strong>Global Supply:</strong> Study production, mining,
+      inventories and major producing countries.
+    </p>
+    <p>
+      <strong>Global Demand:</strong> Understand consumption,
+      industrial applications and major importing countries.
+    </p>
+    <p>
+      <strong>Market Developments:</strong> Follow relevant
+      commodity news and industry developments.
+    </p>
+    <p>
+      <strong>Comparisons:</strong> Compare commodities using
+      historical data and supply-demand indicators.
+    </p>
+  </div>
+
+</section>
+
 
     <!-- NEWS -->
 
-    <section id="news">
+    
+<section id="news">
 
-      <h2 class="section-title">03. News & Developments</h2>
+  <h2 class="section-title">03. News & Developments</h2>
 
-      <div class="feature-grid">
+  <p class="section-description">
+    Follow important company announcements, financial developments
+    and global commodity industry updates.
+  </p>
 
-        <div class="feature">
-          <h3>📰 Company News</h3>
-          <p>
-            Company announcements, quarterly results,
-            mergers, acquisitions and management updates.
-          </p>
-        </div>
+  <div class="feature-grid">
 
-        <div class="feature">
-          <h3>🌐 Commodity News</h3>
-          <p>
-            Global production developments, supply disruptions,
-            industrial demand and commodity research.
-          </p>
-        </div>
+    <div class="feature">
+      <h3>📰 Company News</h3>
+      <p>
+        Track quarterly earnings, annual results, mergers,
+        acquisitions, management changes and corporate announcements.
+      </p>
+      <p><strong>Coverage:</strong> Indian, US and international companies.</p>
+      <p><strong>Sources:</strong> Company announcements, exchange disclosures
+      and official regulatory filings.</p>
+    </div>
 
-      </div>
+    <div class="feature">
+      <h3>🌐 Commodity News</h3>
+      <p>
+        Follow global production changes, supply disruptions,
+        demand trends, trade developments and industry updates.
+      </p>
+      <p><strong>Coverage:</strong> Precious metals, energy,
+      industrial metals and agricultural commodities.</p>
+      <p><strong>Sources:</strong> Official industry reports,
+      government publications and recognised data providers.</p>
+    </div>
 
-    </section>
+  </div>
+
+  <div class="card" style="margin-top: 24px;">
+    <span class="tag">RESEARCH UPDATES</span>
+    <h3>Stay Informed</h3>
+    <p>
+      Understand important developments through reliable sources,
+      publication dates and relevant company or commodity context.
+    </p>
+    <p>
+      News feeds and source integrations will be added in a later
+      development phase. No live news feed is connected yet.
+    </p>
+  </div>
+
+</section>
+
 
     <!-- ANALYTICS -->
 
-    <section id="analytics">
+    
+<section id="analytics">
 
-      <h2 class="section-title">04. Financial Analytics</h2>
+  <h2 class="section-title">04. Financial Analytics</h2>
 
-      <div class="grid">
+  <p class="section-description">
+    Understand financial performance through statements,
+    historical trends, key indicators and company comparisons.
+  </p>
 
-        <div class="card">
-          <div class="card-icon">📊</div>
-          <h3>Financial Statements</h3>
-          <p>
-            Income statements, balance sheets,
-            cash flow, assets, liabilities and equity.
-          </p>
-        </div>
+  <div class="grid">
 
-        <div class="card">
-          <div class="card-icon">📈</div>
-          <h3>Financial Charts</h3>
-          <p>
-            Revenue, profit, expenses, debt,
-            cash flow and historical performance graphs.
-          </p>
-        </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <span class="tag">FINANCIAL REPORTING</span>
+      <h3>Financial Statements</h3>
+      <p>
+        Explore income statements, balance sheets and cash flow statements.
+      </p>
+      <p>
+        <strong>Key information:</strong> Revenue, expenses, net profit,
+        assets, liabilities, shareholders' equity and debt.
+      </p>
+      <p>
+        Analyse available annual and quarterly reporting periods.
+      </p>
+    </div>
 
-        <div class="card">
-          <div class="card-icon">⚖️</div>
-          <h3>Company Comparison</h3>
-          <p>
-            Compare revenue, profitability, growth,
-            financial strength and business performance.
-          </p>
-        </div>
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <span class="tag">HISTORICAL PERFORMANCE</span>
+      <h3>Financial Charts</h3>
+      <p>
+        Visualise historical company financial performance using charts.
+      </p>
+      <p>
+        <strong>Chart categories:</strong> Revenue, profit, expenses,
+        debt, cash flow and financial growth.
+      </p>
+      <p>
+        Compare performance across available reporting periods.
+      </p>
+    </div>
 
-      </div>
+    <div class="card">
+      <div class="card-icon">⚖️</div>
+      <span class="tag">COMPARATIVE ANALYSIS</span>
+      <h3>Company Comparison</h3>
+      <p>
+        Compare companies within the same or related industries.
+      </p>
+      <p>
+        <strong>Comparison areas:</strong> Revenue, profitability,
+        growth, debt, assets and financial strength.
+      </p>
+      <p>
+        Use comparable reporting periods and clearly identified metrics.
+      </p>
+    </div>
 
-    </section>
+  </div>
+
+</section>
+
 
     <!-- AI RESEARCH -->
 
-    <section id="ai-research">
+   
+<section id="ai-research">
 
-      <h2 class="section-title">05. AI Research Assistant</h2>
+  <h2 class="section-title">05. AI Research Assistant</h2>
 
-      <div class="feature">
-        <div class="card-icon">🤖</div>
-        <h3>Ask. Research. Understand.</h3>
-        <p>
-          Ask questions about companies, financial statements,
-          commodities, supply and demand, and business developments.
-          Receive explanations grounded in available information
-          and reliable sources.
-        </p>
-      </div>
+  <p class="section-description">
+    Understand complex financial and commodity information
+    through AI-powered research and explanations.
+  </p>
 
-    </section>
+  <div class="feature">
+    <div class="card-icon">🤖</div>
+    <span class="tag">AI-POWERED RESEARCH</span>
+    <h3>Ask. Research. Understand.</h3>
+
+    <p>
+      Ask questions about companies, financial statements,
+      commodities, historical performance, supply and demand,
+      and global business developments.
+    </p>
+
+    <p>
+      <strong>Company Research:</strong> Understand business models,
+      financial results, company performance and competitors.
+    </p>
+
+    <p>
+      <strong>Commodity Research:</strong> Explore production,
+      consumption, historical prices and global supply-demand factors.
+    </p>
+
+    <p>
+      <strong>Financial Explanations:</strong> Understand revenue,
+      profit, assets, liabilities, debt and cash flow.
+    </p>
+
+    <p>
+      <strong>Source-Based Answers:</strong> AI responses will be
+      grounded in available information, with sources and reporting
+      periods identified wherever possible.
+    </p>
+
+    <p>
+      AI research functionality and verified data integrations
+      will be connected in a later development phase.
+    </p>
+  </div>
+
+</section>
+
 
     <!-- WATCHLIST -->
 
-    <section id="watchlist">
+    
+<section id="watchlist">
 
-      <h2 class="section-title">06. Personal Watchlist</h2>
+  <h2 class="section-title">06. Personal Watchlist</h2>
 
-      <div class="notice">
-        Save your favourite companies and commodities
-        in one place. Watchlist functionality will be
-        integrated in a future development stage.
-      </div>
+  <p class="section-description">
+    Keep your important companies and commodities organised
+    in one convenient research workspace.
+  </p>
 
-    </section>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-icon">🏢</div>
+      <span class="tag">COMPANY TRACKING</span>
+      <h3>Company Watchlist</h3>
+      <p>
+        Save companies from India, the USA and international markets.
+        Follow their financial results, announcements and developments.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🌍</div>
+      <span class="tag">COMMODITY TRACKING</span>
+      <h3>Commodity Watchlist</h3>
+      <p>
+        Save gold, silver, energy, industrial metals and agricultural
+        commodities for convenient research.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="notice" style="margin-top: 24px;">
+    Personal watchlist functionality, account-based saving
+    and tracking features will be integrated in a future
+    development stage.
+  </div>
+
+</section>
+
 
     <!-- MISSION -->
+      
+<section id="mission">
 
-    <section>
+  <h2 class="section-title">Our Mission</h2>
 
-      <h2 class="section-title">Our Mission</h2>
+  <div class="notice">
 
-      <div class="notice">
-        VIMORA ALPHA aims to make global company and
-        commodity research accessible through one unified platform.
+    <h3>Making Financial Research Clearer and More Accessible.</h3>
 
-        Our mission is to help users understand businesses,
-        financial positions, commodities, historical performance
-        and global developments.
+    <p>
+      VIMORA ALPHA aims to bring global company research
+      and commodity intelligence together in one unified platform.
+    </p>
 
-        Research information will be supported by reliable
-        sources, with reporting periods and data limitations
-        clearly identified.
+    <p>
+      Our mission is to help individuals understand businesses,
+      financial statements, commodities, historical performance,
+      global supply and demand, and important market developments.
+    </p>
 
-        <br><br>
+    <p>
+      We believe better research begins with reliable information,
+      meaningful analysis and clear explanations.
+    </p>
 
-        VIMORA ALPHA is a financial research and information
-        platform, not a brokerage or investment advisory service.
-      </div>
+    <p>
+      Our platform aims to present information with appropriate
+      sources, reporting periods and data limitations.
+    </p>
 
-    </section>
+    <p>
+      <strong>Our Vision:</strong> Make complex financial and
+      commodity research easier to understand for everyone.
+    </p>
+
+    <br>
+
+    <strong>Important Disclaimer</strong>
+
+    <p>
+      VIMORA ALPHA is a financial research and information platform.
+      It is not a stockbroker, investment adviser or trading platform.
+      Information provided is for educational and research purposes
+      and should not be treated as personalised investment advice.
+    </p>
+
+  </div>
+
+</section>
+
 
   </main>
 
-  <footer>
-    © 2026 VIMORA X | VIMORA ALPHA
-    <br>
-    GLOBAL FINANCIAL INTELLIGENCE
-    <br>
-    For informational and educational purposes.
-  </footer>
+<footer>
+
+  <strong>VIMORA X | VIMORA ALPHA</strong>
+
+  <br>
+
+  GLOBAL COMPANY & COMMODITY INTELLIGENCE
+
+  <br><br>
+
+  Research. Understand. Make Informed Decisions.
+
+  <br><br>
+
+  <span>
+    VIMORA ALPHA is a financial research and information platform.
+    Content is provided for informational and educational purposes
+    only and does not constitute investment advice.
+  </span>
+
+  <br><br>
+
+  © 2026 VIMORA X. All Rights Reserved.
+
+</footer>
 
 </div>
 
@@ -764,13 +1111,17 @@ function searchResearch() {
     .toLowerCase();
 
   const message = document.getElementById("searchMessage");
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    card.style.display = "";
+  });
 
   if (!query) {
     message.textContent = "Please enter a company or commodity name.";
     return;
   }
 
-  const cards = document.querySelectorAll(".card");
   let matches = 0;
 
   cards.forEach(card => {
@@ -785,11 +1136,43 @@ function searchResearch() {
     : "No matching categories found. Full company and commodity search is coming later.";
 
 }
-
-document.getElementById("globalSearch")
+  document.getElementById("globalSearch")
   .addEventListener("keydown", function(event) {
     if (event.key === "Enter") searchResearch();
   });
+function searchCompanies() {
+
+  const query = document
+    .getElementById("companySearch")
+    .value.trim()
+    .toLowerCase();
+
+  const message = document.getElementById("companySearchMessage");
+  const cards = document.querySelectorAll("#companies .card");
+
+if (!query) {
+    cards.forEach(card => card.style.display = "");
+    document.querySelectorAll(".card").forEach(card => {
+      card.style.display = "";
+    });
+    message.textContent = "Enter a country, exchange or research category.";
+    return;
+}
+
+  let matches = 0;
+
+  cards.forEach(card => {
+    const found = card.textContent.toLowerCase().includes(query);
+    card.style.display = found ? "" : "none";
+
+    if (found) matches++;
+  });
+
+  message.textContent = matches
+    ? matches + " matching research categories found."
+    : "No matching categories found. Individual company database integration is coming later.";
+
+}
 
 </script>
 
