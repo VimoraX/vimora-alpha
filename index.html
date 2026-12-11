@@ -4,601 +4,791 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b10">
+<meta name="theme-color" content="#101216">
+<meta name="description" content="VIMORA ALPHA - Global company and commodity research, financial intelligence and AI-powered analysis.">
 
-<title>VIMORA ALPHA | Global Financial Research</title>
+<title>VIMORA ALPHA | Global Financial Intelligence</title>
 
 <style>
 :root {
-  --bg:#090b10;
-  --panel:#111722;
-  --border:#252e3c;
-  --text:#f4f6fa;
-  --muted:#929dad;
-  --gold:#d6ae58;
-  --green:#35c98b;
+  --bg: #101216;
+  --sidebar: #15181e;
+  --panel: #1a1e25;
+  --panel-hover: #222730;
+  --border: #2b3039;
+  --text: #f4f4f5;
+  --muted: #999faa;
+  --gold: #d6ae58;
+  --gold-light: #e8c779;
 }
 
 * {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
 
-header {
-  height:75px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 5%;
-  border-bottom:1px solid var(--border);
-  background:#0c1017;
-  position:sticky;
-  top:0;
-  z-index:10;
+/* SIDEBAR */
+
+.sidebar {
+  width: 255px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
 }
 
 .logo {
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:2px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  padding: 5px 10px;
 }
 
-.logo span {color:var(--gold)}
-
-nav {
-  display:flex;
-  gap:23px;
+.logo span {
+  color: var(--gold);
 }
 
-nav a {
-  color:var(--muted);
-  text-decoration:none;
-  font-size:13px;
+.logo-subtitle {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+  padding: 7px 10px 30px;
 }
 
-nav a:hover {color:var(--gold)}
+.nav-label {
+  color: #777f8d;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  padding: 16px 10px 10px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sidebar nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  padding: 13px 12px;
+  border-radius: 7px;
+  transition: .2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  color: var(--gold-light);
+  background: #29251c;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 15px 10px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* MAIN CONTENT */
+
+.main {
+  margin-left: 255px;
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 72px;
+  padding: 0 4%;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #13161c;
+}
+
+.topbar-title {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.topbar-status {
+  font-size: 11px;
+  color: var(--gold);
+  border: 1px solid #5b4b2b;
+  padding: 8px 12px;
+  border-radius: 20px;
+}
 
 .container {
-  max-width:1250px;
-  margin:auto;
-  padding:40px 24px;
+  max-width: 1450px;
+  padding: 38px 4%;
+  margin: auto;
 }
 
+/* HERO */
+
 .hero {
-  padding:40px 0 30px;
+  padding: 20px 0 35px;
 }
 
 .eyebrow {
-  color:var(--gold);
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:3px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
 }
 
-h1 {
-  font-size:clamp(36px,5vw,58px);
-  line-height:1.15;
-  margin:20px 0;
+.hero h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.2;
+  margin: 18px 0;
 }
 
-h1 span {color:var(--gold)}
+.hero h1 span {
+  color: var(--gold);
+}
 
 .subtitle {
-  color:var(--muted);
-  max-width:650px;
-  line-height:1.8;
-  font-size:15px;
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
 }
 
+/* SEARCH */
+
 .search {
-  display:flex;
-  gap:10px;
-  max-width:680px;
-  margin-top:30px;
+  display: flex;
+  gap: 10px;
+  max-width: 700px;
+  margin-top: 27px;
 }
 
 .search input {
-  flex:1;
-  min-width:0;
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:16px;
-  color:white;
-  border-radius:8px;
-  outline:none;
+  flex: 1;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 15px;
+  color: white;
+  border-radius: 7px;
+  outline: none;
 }
 
-button {
-  cursor:pointer;
+.search input:focus {
+  border-color: var(--gold);
 }
 
 .search button {
-  background:var(--gold);
-  border:0;
-  padding:0 24px;
-  border-radius:8px;
-  font-weight:bold;
-}
-
-.section-title {
-  font-size:21px;
-  margin:42px 0 20px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-
-.card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:25px;
-  border-radius:12px;
-  transition:.2s;
-}
-
-.card:hover {
-  border-color:var(--gold);
-  transform:translateY(-3px);
-}
-
-.card-icon {
-  font-size:28px;
-  margin-bottom:18px;
-}
-
-.card h3 {
-  font-size:18px;
-  margin-bottom:12px;
-}
-
-.card p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
-}
-
-.tag {
-  display:inline-block;
-  color:var(--gold);
-  border:1px solid #66552f;
-  padding:6px 11px;
-  border-radius:20px;
-  font-size:10px;
-  margin-bottom:15px;
-  letter-spacing:1px;
-}
-
-.market-list {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
-.market-item {
-  padding:17px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:9px;
-}
-
-.market-item h3 {
-  font-size:14px;
-  margin-bottom:7px;
-}
-
-.market-item p {
-  color:var(--muted);
-  font-size:12px;
-}
-
-.feature-list {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-}
-
-.feature {
-  padding:20px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  background:#0e131c;
-}
-
-.feature h3 {
-  font-size:15px;
-  margin-bottom:10px;
-}
-
-.feature p {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.7;
-}
-
-.notice {
-  background:#101620;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:22px;
-  color:var(--muted);
-  line-height:1.8;
-  font-size:13px;
-}
-
-footer {
-  text-align:center;
-  border-top:1px solid var(--border);
-  padding:30px 15px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:2;
-  margin-top:60px;
+  background: var(--gold);
+  color: #171717;
+  border: 0;
+  padding: 0 22px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 #searchMessage {
-  color:var(--gold);
-  font-size:13px;
-  margin-top:12px;
+  color: var(--gold);
+  font-size: 12px;
+  margin-top: 12px;
 }
 
-@media(max-width:750px) {
-  header {
-    height:auto;
-    min-height:70px;
-    padding:17px;
-    flex-wrap:wrap;
-    gap:15px;
-  }
+/* SECTIONS */
 
-  nav {
-    width:100%;
-    justify-content:space-between;
-    gap:8px;
-  }
-
-  nav a {font-size:11px}
-
-  .grid,.feature-list {
-    grid-template-columns:1fr;
-  }
-
-  .container {padding:25px 17px}
-
-  .market-list {grid-template-columns:1fr}
-
-  h1 {font-size:38px}
+.section-title {
+  font-size: 20px;
+  margin: 40px 0 20px;
 }
 
+.section-description {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: -12px;
+  margin-bottom: 20px;
+}
+
+/* CARDS */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 23px;
+  border-radius: 10px;
+  transition: .2s;
+}
+
+.card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.card-icon {
+  font-size: 28px;
+  margin-bottom: 17px;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid #66552f;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* FEATURE PANELS */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.feature {
+  padding: 22px;
+  background: #171b22;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.feature h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* RESEARCH NOTICE */
+
+.notice {
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 15px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 2;
+  margin-top: 60px;
+}
+
+/* MOBILE */
+
+.mobile-brand {
+  display: none;
+}
+
+@media(max-width: 850px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    padding: 7px 5px;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    background: #15181e;
+  }
+
+  .logo,
+  .logo-subtitle,
+  .nav-label,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 2px;
+  }
+
+  .sidebar nav a {
+    flex: 1;
+    text-align: center;
+    font-size: 10px;
+    padding: 12px 2px;
+  }
+
+  .main {
+    margin-left: 0;
+    padding-bottom: 75px;
+  }
+
+  .topbar {
+    height: 60px;
+    padding: 0 17px;
+  }
+
+  .mobile-brand {
+    display: block;
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 15px;
+  }
+
+  .container {
+    padding: 25px 17px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  .search {
+    flex-direction: column;
+  }
+
+  .search button {
+    padding: 14px;
+  }
+
+  .sidebar nav a {
+    font-size: 9px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<header>
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
   <div class="logo">VIMORA <span>ALPHA</span></div>
+  <div class="logo-subtitle">GLOBAL FINANCIAL INTELLIGENCE</div>
+
+  <div class="nav-label">MAIN MENU</div>
 
   <nav>
-    <a href="#home">Home</a>
-    <a href="#stocks">Stocks</a>
-    <a href="#forex">Forex</a>
-    <a href="#crypto">Crypto</a>
-    <a href="#research">Research</a>
+    <a href="#home" class="active">⌂ Dashboard</a>
+    <a href="#companies">▦ Companies</a>
+    <a href="#commodities">◆ Commodities</a>
+    <a href="#news">▤ News</a>
+    <a href="#analytics">▥ Analytics</a>
+    <a href="#ai-research">✧ AI Research</a>
+    <a href="#watchlist">☆ Watchlist</a>
   </nav>
-</header>
 
-<main class="container" id="home">
-
-<section class="hero">
-
-  <div class="eyebrow">
-    GLOBAL FINANCIAL RESEARCH TERMINAL
+  <div class="sidebar-footer">
+    POWERED BY VIMORA X<br>
+    Global Research Platform<br>
+    © 2026 VIMORA
   </div>
 
-  <h1>
-    One Platform.<br>
-    <span>Every Major Market.</span>
-  </h1>
+</aside>
 
-  <p class="subtitle">
-    Explore global stocks, foreign exchange and
-    cryptocurrencies. Research companies, understand
-    financial markets and discover investment opportunities
-    through one unified research platform.
-  </p>
+<!-- MAIN -->
 
-  <div class="search">
-    <input
-      id="globalSearch"
-      type="text"
-      placeholder="Search stocks, forex pairs or cryptocurrencies..."
-    >
+<div class="main">
 
-    <button onclick="searchMarket()">Search</button>
-  </div>
+  <header class="topbar">
+    <div class="mobile-brand">VIMORA ALPHA</div>
+    <div class="topbar-title">Global Research Dashboard</div>
+    <div class="topbar-status">RESEARCH PLATFORM</div>
+  </header>
 
-  <div id="searchMessage"></div>
+  <main class="container" id="home">
 
-</section>
+    <!-- HERO -->
 
-<section id="stocks">
+    <section class="hero">
 
-  <h2 class="section-title">01. Global Stock Markets</h2>
+      <div class="eyebrow">GLOBAL FINANCIAL INTELLIGENCE</div>
 
-  <div class="grid">
+      <h1>
+        Discover Financial<br>
+        <span>Intelligence.</span>
+      </h1>
 
-    <div class="card">
-      <div class="card-icon">🇮🇳</div>
-      <span class="tag">INDIA</span>
-      <h3>NSE & BSE</h3>
-      <p>
-        Explore Indian listed companies, financial statements,
-        company fundamentals, historical prices and corporate information.
+      <p class="subtitle">
+        Research global companies and commodities.
+        Explore financial statements, understand business
+        performance, discover market developments and
+        make better-informed decisions.
       </p>
-    </div>
 
-    <div class="card">
-      <div class="card-icon">🇺🇸</div>
-      <span class="tag">UNITED STATES</span>
-      <h3>NYSE & NASDAQ</h3>
-      <p>
-        Research American companies, earnings, revenue,
-        profitability, valuation and financial performance.
+      <div class="search">
+        <input
+          type="text"
+          id="globalSearch"
+          placeholder="Search companies or commodities..."
+        >
+        <button onclick="searchResearch()">Search</button>
+      </div>
+
+      <div id="searchMessage"></div>
+
+    </section>
+
+    <!-- COMPANIES -->
+
+    <section id="companies">
+
+      <h2 class="section-title">01. Company Research</h2>
+
+      <p class="section-description">
+        Explore businesses and understand their financial health.
       </p>
-    </div>
 
-    <div class="card">
-      <div class="card-icon">🌍</div>
-      <span class="tag">INTERNATIONAL</span>
-      <h3>Global Exchanges</h3>
-      <p>
-        Explore companies across the UK, Japan, Canada,
-        Germany, Australia and other international markets.
+      <div class="grid">
+
+        <div class="card">
+          <div class="card-icon">🇮🇳</div>
+          <span class="tag">INDIA</span>
+          <h3>NSE & BSE Companies</h3>
+          <p>
+            Research Indian listed companies, business profiles,
+            financial statements, annual reports and performance.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🇺🇸</div>
+          <span class="tag">UNITED STATES</span>
+          <h3>NYSE & NASDAQ Companies</h3>
+          <p>
+            Explore American companies, financial results,
+            revenue, profitability, assets and liabilities.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🌍</div>
+          <span class="tag">GLOBAL</span>
+          <h3>International Companies</h3>
+          <p>
+            Discover businesses across international exchanges
+            and expand your global company research.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- COMMODITIES -->
+
+    <section id="commodities">
+
+      <h2 class="section-title">02. Commodity Research</h2>
+
+      <p class="section-description">
+        Understand global resources, supply, demand and historical performance.
       </p>
-    </div>
 
-  </div>
+      <div class="grid">
 
-</section>
+        <div class="card">
+          <div class="card-icon">🥇</div>
+          <span class="tag">PRECIOUS METAL</span>
+          <h3>Gold</h3>
+          <p>
+            Explore gold production, central bank reserves,
+            global demand, supply and historical prices.
+          </p>
+        </div>
 
-<section id="forex">
+        <div class="card">
+          <div class="card-icon">🥈</div>
+          <span class="tag">PRECIOUS METAL</span>
+          <h3>Silver</h3>
+          <p>
+            Research silver mining, industrial demand,
+            solar applications and global supply.
+          </p>
+        </div>
 
-  <h2 class="section-title">02. Foreign Exchange Market</h2>
+        <div class="card">
+          <div class="card-icon">🛢️</div>
+          <span class="tag">ENERGY</span>
+          <h3>Crude Oil</h3>
+          <p>
+            Understand global oil production, consumption,
+            inventories and energy developments.
+          </p>
+        </div>
 
-  <div class="grid">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <span class="tag">ENERGY</span>
+          <h3>Natural Gas</h3>
+          <p>
+            Explore natural gas production, storage,
+            demand and international energy markets.
+          </p>
+        </div>
 
-    <div class="card">
-      <div class="card-icon">💱</div>
-      <h3>Major Currency Pairs</h3>
-      <p>
-        USD/EUR, GBP/USD, USD/JPY, USD/CHF,
-        AUD/USD and other major currency pairs.
-      </p>
-    </div>
+        <div class="card">
+          <div class="card-icon">🔶</div>
+          <span class="tag">INDUSTRIAL METAL</span>
+          <h3>Copper & Aluminium</h3>
+          <p>
+            Study industrial demand, mining, manufacturing,
+            production and consumption.
+          </p>
+        </div>
 
-    <div class="card">
-      <div class="card-icon">🌐</div>
-      <h3>Minor Currency Pairs</h3>
-      <p>
-        Research cross-currency pairs, exchange rates
-        and international currency movements.
-      </p>
-    </div>
+        <div class="card">
+          <div class="card-icon">🌾</div>
+          <span class="tag">AGRICULTURE</span>
+          <h3>Agricultural Commodities</h3>
+          <p>
+            Research wheat, rice, corn, cotton, sugar,
+            coffee and global agricultural production.
+          </p>
+        </div>
 
-    <div class="card">
-      <div class="card-icon">📊</div>
-      <h3>Forex Analysis</h3>
-      <p>
-        Historical exchange rates, technical indicators,
-        currency trends and market analysis.
-      </p>
-    </div>
+      </div>
 
-  </div>
+    </section>
 
-</section>
+    <!-- NEWS -->
 
-<section id="crypto">
+    <section id="news">
 
-  <h2 class="section-title">03. Cryptocurrency Market</h2>
+      <h2 class="section-title">03. News & Developments</h2>
 
-  <div class="grid">
+      <div class="feature-grid">
 
-    <div class="card">
-      <div class="card-icon">₿</div>
-      <h3>Bitcoin</h3>
-      <p>
-        Research Bitcoin prices, market capitalisation,
-        historical performance and trading volume.
-      </p>
-    </div>
+        <div class="feature">
+          <h3>📰 Company News</h3>
+          <p>
+            Company announcements, quarterly results,
+            mergers, acquisitions and management updates.
+          </p>
+        </div>
 
-    <div class="card">
-      <div class="card-icon">◆</div>
-      <h3>Altcoins & Ethereum</h3>
-      <p>
-        Explore Ethereum and other cryptocurrencies,
-        their market data and project information.
-      </p>
-    </div>
+        <div class="feature">
+          <h3>🌐 Commodity News</h3>
+          <p>
+            Global production developments, supply disruptions,
+            industrial demand and commodity research.
+          </p>
+        </div>
 
-    <div class="card">
-      <div class="card-icon">📈</div>
-      <h3>Crypto Analytics</h3>
-      <p>
-        Study cryptocurrency trends, market movements,
-        trading volume and historical performance.
-      </p>
-    </div>
+      </div>
 
-  </div>
+    </section>
 
-</section>
+    <!-- ANALYTICS -->
 
-<section>
+    <section id="analytics">
 
-  <h2 class="section-title">04. International Markets</h2>
+      <h2 class="section-title">04. Financial Analytics</h2>
 
-  <div class="market-list">
+      <div class="grid">
 
-    <div class="market-item">
-      <h3>🇬🇧 United Kingdom</h3>
-      <p>London Stock Exchange</p>
-    </div>
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <h3>Financial Statements</h3>
+          <p>
+            Income statements, balance sheets,
+            cash flow, assets, liabilities and equity.
+          </p>
+        </div>
 
-    <div class="market-item">
-      <h3>🇯🇵 Japan</h3>
-      <p>Tokyo Stock Exchange</p>
-    </div>
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <h3>Financial Charts</h3>
+          <p>
+            Revenue, profit, expenses, debt,
+            cash flow and historical performance graphs.
+          </p>
+        </div>
 
-    <div class="market-item">
-      <h3>🇩🇪 Germany</h3>
-      <p>Frankfurt / Xetra</p>
-    </div>
+        <div class="card">
+          <div class="card-icon">⚖️</div>
+          <h3>Company Comparison</h3>
+          <p>
+            Compare revenue, profitability, growth,
+            financial strength and business performance.
+          </p>
+        </div>
 
-    <div class="market-item">
-      <h3>🇨🇦 Canada</h3>
-      <p>Toronto Stock Exchange</p>
-    </div>
+      </div>
 
-    <div class="market-item">
-      <h3>🇦🇺 Australia</h3>
-      <p>Australian Securities Exchange</p>
-    </div>
+    </section>
 
-    <div class="market-item">
-      <h3>🌍 More Markets</h3>
-      <p>Additional global exchanges as coverage expands</p>
-    </div>
+    <!-- AI RESEARCH -->
 
-  </div>
+    <section id="ai-research">
 
-</section>
+      <h2 class="section-title">05. AI Research Assistant</h2>
 
-<section id="research">
+      <div class="feature">
+        <div class="card-icon">🤖</div>
+        <h3>Ask. Research. Understand.</h3>
+        <p>
+          Ask questions about companies, financial statements,
+          commodities, supply and demand, and business developments.
+          Receive explanations grounded in available information
+          and reliable sources.
+        </p>
+      </div>
 
-  <h2 class="section-title">05. Research Centre</h2>
+    </section>
 
-  <div class="feature-list">
+    <!-- WATCHLIST -->
 
-    <div class="feature">
-      <h3>📊 Fundamental Analysis</h3>
-      <p>
-        Company revenue, earnings, debt, assets,
-        liabilities, EPS, P/E and ROE.
-      </p>
-    </div>
+    <section id="watchlist">
 
-    <div class="feature">
-      <h3>📈 Technical Analysis</h3>
-      <p>
-        Historical charts, moving averages,
-        RSI, MACD and other indicators.
-      </p>
-    </div>
+      <h2 class="section-title">06. Personal Watchlist</h2>
 
-    <div class="feature">
-      <h3>🤖 AI Research Assistant</h3>
-      <p>
-        Understand financial information,
-        compare companies and explain market concepts.
-      </p>
-    </div>
+      <div class="notice">
+        Save your favourite companies and commodities
+        in one place. Watchlist functionality will be
+        integrated in a future development stage.
+      </div>
 
-    <div class="feature">
-      <h3>📰 Financial News</h3>
-      <p>
-        Company announcements, earnings updates
-        and global financial news.
-      </p>
-    </div>
+    </section>
 
-    <div class="feature">
-      <h3>⭐ Personal Watchlist</h3>
-      <p>
-        Save and monitor stocks, currencies
-        and cryptocurrencies.
-      </p>
-    </div>
+    <!-- MISSION -->
 
-    <div class="feature">
-      <h3>📑 Financial Reports</h3>
-      <p>
-        Access company filings, annual reports
-        and financial performance information.
-      </p>
-    </div>
+    <section>
 
-  </div>
+      <h2 class="section-title">Our Mission</h2>
 
-</section>
+      <div class="notice">
+        VIMORA ALPHA aims to make global company and
+        commodity research accessible through one unified platform.
 
-<h2 class="section-title">Our Mission</h2>
+        Our mission is to help users understand businesses,
+        financial positions, commodities, historical performance
+        and global developments.
 
-<div class="notice">
-  VIMORA ALPHA aims to make global financial research
-  accessible through one platform.
+        Research information will be supported by reliable
+        sources, with reporting periods and data limitations
+        clearly identified.
 
-  Our goal is to bring stocks, forex, cryptocurrencies,
-  company financials and research tools together.
+        <br><br>
 
-  Market data and research features will be integrated
-  progressively as reliable data sources become available.
+        VIMORA ALPHA is a financial research and information
+        platform, not a brokerage or investment advisory service.
+      </div>
 
-  <br><br>
+    </section>
 
-  VIMORA ALPHA is a financial research and information
-  platform, not a brokerage or investment advisory service.
+  </main>
+
+  <footer>
+    © 2026 VIMORA X | VIMORA ALPHA
+    <br>
+    GLOBAL FINANCIAL INTELLIGENCE
+    <br>
+    For informational and educational purposes.
+  </footer>
+
 </div>
-
-</main>
-
-<footer>
-  © 2026 VIMORA X | VIMORA ALPHA
-  <br>
-  Global Financial Research Platform
-  <br>
-  For informational and educational purposes.
-</footer>
 
 <script>
 
-function searchMarket() {
+function searchResearch() {
 
   const query = document
     .getElementById("globalSearch")
-    .value.trim();
+    .value.trim()
+    .toLowerCase();
 
   const message = document.getElementById("searchMessage");
 
   if (!query) {
-    message.textContent =
-      "Please enter a company, stock symbol, currency pair or cryptocurrency.";
+    message.textContent = "Please enter a company or commodity name.";
     return;
   }
 
-  message.textContent =
-    "Global search engine integration is coming in the next development stage.";
+  const cards = document.querySelectorAll(".card");
+  let matches = 0;
+
+  cards.forEach(card => {
+    const found = card.textContent.toLowerCase().includes(query);
+    card.style.display = found ? "" : "none";
+
+    if (found) matches++;
+  });
+
+  message.textContent = matches
+    ? matches + " matching research categories found on this page."
+    : "No matching categories found. Full company and commodity search is coming later.";
 
 }
 
-document
-  .getElementById("globalSearch")
-  .addEventListener("keypress", function(event) {
-
-    if (event.key === "Enter") {
-      searchMarket();
-    }
-
+document.getElementById("globalSearch")
+  .addEventListener("keydown", function(event) {
+    if (event.key === "Enter") searchResearch();
   });
 
 </script>
